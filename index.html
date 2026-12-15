@@ -91,14 +91,21 @@ footer .fbtn{display:flex;gap:8px}
   #printArea thead{display:table-header-group}
   #printArea tfoot{display:table-row-group}
   #printArea tr{page-break-inside:avoid}
-  #printArea th,#printArea td{border:1px solid #000;padding:1.8mm 2mm;vertical-align:middle}
+  #printArea th,#printArea td{border:1px solid #000;padding:1.8mm 1.8mm;vertical-align:middle;font-variant-numeric:tabular-nums}
+  #printArea th{white-space:nowrap;text-align:center}
+  #printArea td.c{white-space:nowrap;overflow:hidden}
+  #printArea td:nth-child(3){word-break:break-all}
   #printArea th{background:#e6effb;font-weight:700;-webkit-print-color-adjust:exact;print-color-adjust:exact}
   #printArea .n{text-align:right;white-space:nowrap}
   #printArea .c{text-align:center;white-space:nowrap}
   #printArea tfoot td{font-weight:700;font-size:12pt}
   #printArea .note{margin-top:5mm;font-size:10pt;line-height:1.7;color:#000}
-  #printArea .stamp{margin-top:10mm;font-size:12pt;display:flex;justify-content:flex-end;align-items:flex-end;page-break-inside:avoid}
-  #printArea .stamp span{display:inline-block;width:62mm;height:24mm;border-bottom:1px solid #000;margin-left:2mm}
+  #printArea .sign{margin-top:8mm;font-size:12pt;display:flex;justify-content:space-between;page-break-inside:avoid}
+  #printArea .sign .col{width:47%}
+  #printArea .sign .ln{display:flex;align-items:flex-end;height:24mm}
+  #printArea .sign .ln.short{height:14mm}
+  #printArea .sign .ln b{font-weight:400;white-space:nowrap}
+  #printArea .sign .ln span{flex:1;border-bottom:1px solid #000;margin-left:2mm;height:100%}
 }
 </style>
 </head>
@@ -353,12 +360,13 @@ var APP = (function(){
     $('printArea').innerHTML =
       '<h1>報價單</h1>' +
       '<div class="meta"><span>' + (STORE ? esc(STORE) : '') + '</span><span>報價日期:' + day + '</span></div>' +
-      '<table><colgroup><col style="width:8%"><col style="width:14%"><col><col style="width:11%"><col style="width:8%"><col style="width:13%"></colgroup>' +
+      '<table><colgroup><col style="width:13mm"><col style="width:29mm"><col><col style="width:21mm"><col style="width:15mm"><col style="width:25mm"></colgroup>' +
       '<thead><tr><th>項次</th><th>貨號</th><th>品名</th><th>單價</th><th>數量</th><th>小計</th></tr></thead>' +
       '<tbody>' + rows + '</tbody>' +
       '<tfoot><tr><td colspan="4" class="n">合計 ' + items.length + ' 項</td><td class="n">' + qty + '</td><td class="n">$' + fmt(total) + '</td></tr></tfoot></table>' +
       '<div class="note">※ 本報價單所列為商品原價，會員優惠價格以門市 POS 系統結帳金額為準。如有差額，請於接獲門市通知後三日內至門市辦理退款；為避免遺失，發票將暫由門市代為保管。以信用卡付款者，請攜帶原信用卡辦理刷退。逾期恕無法受理，感謝您的配合。</div>' +
-      '<div class="stamp">門市店章：<span></span></div>';
+      '<div class="sign"><div class="col"><div class="ln"><b>門市店章：</b><span></span></div></div>' +
+      '<div class="col"><div class="ln"><b>同意人簽名：</b><span></span></div><div class="ln short"><b>日期：</b><span></span></div></div></div>';
     var oldTitle = document.title;
     document.title = '報價單_' + no.slice(0, 8);          // 存成 PDF 時的預設檔名
     var go = function(){ window.print(); document.title = oldTitle; };
