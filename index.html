@@ -366,7 +366,7 @@ var APP = (function(){
       '<tfoot><tr><td colspan="4" class="n">合計 ' + items.length + ' 項</td><td class="n">' + qty + '</td><td class="n">$' + fmt(total) + '</td></tr></tfoot></table>' +
       '<div class="note">※ 本報價單所列為商品原價，會員優惠價格以門市 POS 系統結帳金額為準。如有差額，請於接獲門市通知後三日內至門市辦理退款；為避免遺失，發票將暫由門市代為保管。以信用卡付款者，請攜帶原信用卡辦理刷退。逾期恕無法受理，感謝您的配合。</div>' +
       '<div class="sign"><div class="col"><div class="ln"><b>門市店章：</b><span></span></div></div>' +
-      '<div class="col"><div class="ln"><b>同意人簽名：</b><span></span></div><div class="ln short"><b>日期：</b><span></span></div></div></div>';
+      '<div class="col"><div class="ln"><b>同意人簽名：</b><span></span></div><div class="ln short"><b>聯絡電話：</b><span></span></div><div class="ln short"><b>日期：</b><span></span></div></div></div>';
     var oldTitle = document.title;
     document.title = '報價單_' + no.slice(0, 8);          // 存成 PDF 時的預設檔名
     var go = function(){ window.print(); document.title = oldTitle; };
